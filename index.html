@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pinch Box 3D Studio Ultra</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <video id="camera" playsinline muted autoplay></video>
+      <canvas id="threeCanvas"></canvas>
+
+      <div id="startLayer" class="start-layer">
+        <div class="start-card">
+          <div class="badge">PINCH BOX 3D STUDIO</div>
+          <h1>Buat kotak AR pakai pinch</h1>
+          <p>Pinch lalu tarik tangan untuk menggambar kotak. Lepas pinch untuk mengunci model 3D di area itu.</p>
+          <button id="startBtn" type="button">Start AR</button>
+          <div id="startStatus" class="start-status">Butuh izin kamera. Kamera tetap berjalan lokal di browser.</div>
+        </div>
+      </div>
+
+      <section id="hud" class="hud">
+        <div class="hud-row"><span>Status</span><b id="statusText">Ready</b></div>
+        <div class="hud-row"><span>Hands</span><b id="handsText">0</b></div>
+        <div class="hud-row"><span>Mode</span><b id="modeText">idle</b></div>
+        <div class="hud-row"><span>Model</span><b id="modelText">-</b></div>
+        <div class="hint">Pinch + drag = draw • pinch inside box = move • corner = resize • C clear • Z undo</div>
+      </section>
+
+      <div id="toast" class="toast">Pinch untuk mulai menggambar kotak</div>
+    </main>
+
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>
